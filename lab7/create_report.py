@@ -65,12 +65,12 @@ y=para('<b>Минимальная правка:</b> в последней вет
 y=para('<b>Проверка модели.</b> В lab7/reproducer.c выделена только логика двух присваиваний. Начальное frac = 999 — намеренный маркер, позволяющий не читать неопределённое C-значение. Это модель дефекта, не запуск полного MariaDB и не эксплуатация сервера.',y)
 model = ROOT/'artifacts/labs4-8/lab7-model.txt'
 if not model.exists():
-    model = ROOT/'docs/evidence/labs4-8/lab7-model.txt'
+    model = ROOT/'lab7/model-output.txt'
 output = model.read_text(encoding='utf-8-sig')
 for line in output.splitlines():
     y=para(line.replace(' ','&#160;'),y,9)
 y=para('Все четыре сочетания наличия длины и точности проверены assert. При отсутствии точности исходная версия сохраняет маркер frac и обнуляет len; исправленная устанавливает frac = 0 и сохраняет корректную длину. Для полной интеграционной проверки требуются сборка точного snapshot и тесты COLUMN_CREATE / COLUMN_ADD с разными типами.',y)
-y=para('<b>Источники и границы проверки</b><br/>1. Задание: <link href="https://sdlc.yonote.ru/share/SDLC_Lab_7" color="#126a88">SDLC_Lab_7</link>.<br/>2. Приложенный BAD_COPY_PASTE.pdf, Svace 3.3.2, отчёт от 27.03.2024, страница 5.<br/>3. <link href="https://github.com/MariaDB/server/tree/87e13722a95af5d9378d990caf48cb6874439347/sql" color="#126a88">Официальный исходный код MariaDB 10.11.7</link>: sql_yacc.yy, item.h, item_create.cc, item_strfunc.cc.<br/>4. Локальные файлы: lab7/reproducer.c, lab7/source-review.txt; журнал: docs/evidence/labs4-8/lab7-model.txt.',y)
+y=para('<b>Источники и границы проверки</b><br/>1. Задание: <link href="https://sdlc.yonote.ru/share/SDLC_Lab_7" color="#126a88">SDLC_Lab_7</link>.<br/>2. Приложенный BAD_COPY_PASTE.pdf, Svace 3.3.2, отчёт от 27.03.2024, страница 5.<br/>3. <link href="https://github.com/MariaDB/server/tree/87e13722a95af5d9378d990caf48cb6874439347/sql" color="#126a88">Официальный исходный код MariaDB 10.11.7</link>: sql_yacc.yy, item.h, item_create.cc, item_strfunc.cc.<br/>4. Локальные файлы: lab7/reproducer.c; результаты модели: lab7/model-output.txt.',y)
 y=para('SHA-256 исходного PDF:<br/>655b7973eab0116d5235bb2e7d58fc4953f<br/>0659022bbca4b2b5b6e7adf742f85',y,9)
 assert y>48
 c.save()
