@@ -1,0 +1,20 @@
+LAB7: BAD_COPY_PASTE.pdf, selected location sql/sql_yacc.yy:9629
+Student: Ермилов, БСБО-01-23
+Source snapshot in Svace report: 2024-03-26, exact commit unspecified.
+Compared official MariaDB tag mariadb-10.11.7:
+87e13722a95af5d9378d990caf48cb6874439347
+
+Reviewed:
+sql/sql_yacc.yy:9609-9629 — allocation and assignments (defect at 9627).
+sql/item.h:623-632 — struct st_dyncall_create_def with uint len, frac.
+sql/item_create.cc:6439-6484 — copied to defs array; keys/values put in args.
+sql/item_strfunc.h:2151 onward — Item_func_dyncol_create owns defs.
+sql/item_strfunc.cc:4691 onward — constructor, prepare_arguments and printing.
+Observed direct defs[i] field access: type and cs; no len/frac access found.
+Decimal result uses dres->frac from evaluated input, not defs[i].frac.
+
+Conclusion: true positive for wrong copy/paste assignment; no demonstrated
+security exploit in reviewed path. Do not equate an unassigned field with a
+proven uninitialized read or RCE. Fix nonetheless to avoid a latent defect.
+The reduced model tests assignments only, with explicit sentinel 999 to avoid UB.
+Full MariaDB snapshot compilation and server exploitation were NOT performed.
