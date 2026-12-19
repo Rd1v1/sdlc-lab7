@@ -70,8 +70,17 @@ class ReportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             copy = Path(folder) / OUTPUT.name
             build_report(copy)
-            self.assertTrue(copy.read_bytes() == OUTPUT.read_bytes(),
-                            "Повторная сборка отличается от отчёта в output/pdf.")
+            # Flate-сжатие встроенного изображения зависит от версии zlib в
+            # окружении, поэтому сравниваем содержимое, а не побайтовое.
+            with pdfplumber.open(copy) as new, pdfplumber.open(OUTPUT) as old:
+                self.assertEqual(len(new.pages), len(old.pages))
+                self.assertEqual(new.pages[0].extract_text(),
+                                 old.pages[0].extract_text(),
+                                 "Текст повторной сборки отличается от отчёта в output/pdf.")
+                self.assertEqual([(i["width"], i["height"]) for i in new.pages[0].images],
+                                 [(i["width"], i["height"]) for i in old.pages[0].images])
+                self.assertEqual([link["uri"] for link in new.pages[0].hyperlinks],
+                                 [link["uri"] for link in old.pages[0].hyperlinks])
 
     def test_local_links(self):
         for filename in ("README.md", "REPORT.md", "ANSWERS.md"):
