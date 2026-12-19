@@ -1,4 +1,0 @@
-# Optional regeneration only, install into project .venv, never globally.
-reportlab==4.4.9
-pdfplumber==0.11.9
-pypdfium2==5.13.0

@@ -1,0 +1,63 @@
+Lab 7 | Windows 10.0.26300.0 | 2026-12-19T03:14:15.8955687+03:00
+> powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
+Requirement already satisfied: cffi==2.1.1 in .\.venv\Lib\site-packages (from -r requirements.txt (line 2)) (2.1.1)
+Requirement already satisfied: charset-normalizer==3.5.3 in .\.venv\Lib\site-packages (from -r requirements.txt (line 3)) (3.5.3)
+Requirement already satisfied: cryptography==51.0.1 in .\.venv\Lib\site-packages (from -r requirements.txt (line 4)) (51.0.1)
+Requirement already satisfied: pdfminer.six==20251230 in .\.venv\Lib\site-packages (from -r requirements.txt (line 5)) (20251230)
+Requirement already satisfied: pdfplumber==0.11.9 in .\.venv\Lib\site-packages (from -r requirements.txt (line 6)) (0.11.9)
+Requirement already satisfied: pillow==13.0.0 in .\.venv\Lib\site-packages (from -r requirements.txt (line 7)) (13.0.0)
+Requirement already satisfied: pycparser==3.12 in .\.venv\Lib\site-packages (from -r requirements.txt (line 8)) (3.12)
+Requirement already satisfied: pypdfium2==5.13.0 in .\.venv\Lib\site-packages (from -r requirements.txt (line 9)) (5.13.0)
+Requirement already satisfied: reportlab==4.4.9 in .\.venv\Lib\site-packages (from -r requirements.txt (line 10)) (4.4.9)
+No broken requirements found.
+exit = 0
+> .\.venv\Scripts\python.exe --version
+Python 3.14.5
+exit = 0
+> .\.venv\Scripts\python.exe -m pip --version
+pip 26.1.1 from .\.venv\Lib\site-packages\pip (python 3.14)
+
+exit = 0
+> .\.venv\Scripts\python.exe -m pip check
+No broken requirements found.
+exit = 0
+> .\.venv\Scripts\python.exe -m pip freeze
+cffi==2.1.1
+charset-normalizer==3.5.3
+cryptography==51.0.1
+pdfminer.six==20251230
+pdfplumber==0.11.9
+pillow==13.0.0
+pycparser==3.12
+pypdfium2==5.13.0
+reportlab==4.4.9
+exit = 0
+> .\.venv\Scripts\python.exe lab7/create_report.py
+БСБО-01-23_Ермилов_sql_alter.cc.pdf
+exit = 0
+> .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+test_card_pixels_and_position (test_report.ReportTests.test_card_pixels_and_position) ... ok
+test_conclusion_and_references (test_report.ReportTests.test_conclusion_and_references) ... ok
+test_local_links (test_report.ReportTests.test_local_links) ... ok
+test_one_final_pdf (test_report.ReportTests.test_one_final_pdf) ... ok
+test_rebuild (test_report.ReportTests.test_rebuild) ... ok
+test_render (test_report.ReportTests.test_render) ... ok
+test_source_warning (test_report.ReportTests.test_source_warning) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.671s
+
+OK
+exit = 0
+> pdftoppm -v
+pdftoppm version 26.11.0
+Copyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org
+Copyright 1996-2011, 2022 Glyph & Cog, LLC
+exit = 0
+> pdftoppm -png -r 128 -singlefile output/pdf/БСБО-01-23_Ермилов_sql_alter.cc.pdf tmp/pdfs/review
+exit = 0
+SHA-256 | PDFs and references (MariaDB/server, tag mariadb-10.11.7)
+655B7973EAB0116D5235BB2E7D58FC4953F0659022BBCA4B2B5B6E7ADF742F85  BAD_COPY_PASTE.pdf
+02EA8D59C4761605DB08CA5ABEAE986C2D8F2BFA83A8DC54CCB47F388E6E6D48  БСБО-01-23_Ермилов_sql_alter.cc.pdf
+3E48260E2A6A02CBFA75F589AEA0A92CEB89AF78BD224BC3F5941E8253686E55  sql_alter.cc
+07F2B80E1C8ACDFCE66D15A1E25646D9230FD7C6AA589E7B6A8F5F3B53C8D438  sql_alter.h
